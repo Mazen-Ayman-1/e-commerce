@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Manage Products</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+<style>
+  * { box-sizing: border-box; }
+
+  body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:20px; }
+  h1 { text-align: center; margin-bottom: 20px; }
+
+  .nav-buttons { text-align:center; margin-bottom:20px; }
+  .tablink { background:#ddd; border:none; padding:10px 20px; margin:5px; cursor:pointer; border-radius:6px; transition:0.3s; }
+  .tablink:hover { background:#666; color:#fff; }
+
+  .tabcontent { display:none; }
+
+  .product-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap:20px;
+    align-items: stretch;
+  }
+
+  [class^="product-card"], [class*=" product-card"]{
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+    overflow:hidden;
+    padding:14px;
+    position:relative;
+    transition:.3s;
+    display:flex;
+    flex-direction:column;
+    min-height: 420px;
+  }
+
+  [class^="product-card"] img, [class*=" product-card"] img{
+    width:100%;
+    aspect-ratio: 4 / 3;
+    object-fit:cover;
+    border-radius:10px;
+    display:block;
+  }
+
+  [class^="product-info"], [class*=" product-info"]{
+    margin-top:10px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    flex:1 1 auto;
+  }
+
+  [class^="product-info"] h3, [class*=" product-info"] h3{
+    margin:8px 0 4px;
+    font-size:18px;
+    line-height:1.3;
+    overflow:hidden;
+    display:-webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .edit-actions{
+    display:none;
+    position:absolute;
+    left:12px; right:12px; bottom:12px;
+    background: rgba(255,255,255,.97);
+    border:1px solid #e9e9e9;
+    border-radius:10px;
+    padding:10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.15);
+  }
+
+  .edit-actions input, .edit-actions select { width:100%; padding:8px; margin-bottom:8px; border:1px solid #ddd; border-radius:8px; }
+  .edit-actions button{ padding:8px 12px; border:none; border-radius:8px; margin:3px; cursor:pointer; }
+  .save-btn{ background:#28a745; color:#fff; }
+  .cancel-btn{ background:#dc3545; color:#fff; }
+</style>
+
+</head>
+<body>
+
+  <h1>Admin Product Management</h1>
+
+  <div class="nav-buttons">
+    <button class="tablink" onclick="openPage('MenFashion', this)" id="defaultOpen">Men's Fashion</button>
+    <button class="tablink" onclick="openPage('WomenFashion', this)">Women's Fashion</button>
+    <button class="tablink" onclick="openPage('WomenAccessories', this)">Women Accessories</button>
+    <button class="tablink" onclick="openPage('MenAccessories', this)">Men Accessories</button>
+    <button class="tablink" onclick="openPage('DiscountDeals', this)">Discount Deals</button>
+  </div>
+
+  <!-- Men's Fashion -->
+  <div id="MenFashion" class="tabcontent">
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="images 3\casualshirt.jpg" alt="Casual Shirt">
+        <div class="product-info">
+          <h3>Casual Shirt</h3>
+          <p>Brand Name</p>
+          <p class="price">$45.00</p>
+          <p class="stock-status">In Stock</p>
+          <p class="details">Size: M, L, XL | Color: Green</p>
+          <p class="reviews">(3.2k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="images 3\formalshirt.jpg" alt="Formal Shirt">
+        <div class="product-info">
+          <h3>Formal Shirt</h3>
+          <p>Brand Name</p>
+          <p class="price">$60.00</p>
+          <p class="stock-status">Limited Stock</p>
+          <p class="details">Size: M, L, XL | Color: Blue</p>
+          <p class="reviews">(2.8k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="images 3\pullover.jpg" alt="Pullover">
+        <div class="product-info">
+          <h3>Pullover</h3>
+          <p>Brand Name</p>
+          <p class="price">$70.00</p>
+          <p class="stock-status">Limited Stock</p>
+          <p class="details">Size: M, L, XL | Color: Grey</p>
+          <p class="reviews">(1.6k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="images 3\strippedpullover.jpg" alt="Striped Pullover">
+        <div class="product-info">
+          <h3>Striped Pullover</h3>
+          <p>Brand Name</p>
+          <p class="price">$75.00</p>
+          <p class="stock-status">Limited Stock</p>
+          <p class="details">Size: M, L, XL | Color: Green</p>
+          <p class="reviews">(1.6k) Customer Reviews</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Women's Fashion -->
+  <div id="WomenFashion" class="tabcontent">
+    <div class="product-grid">
+      <div class="product-card1">
+        <img src="images 3\longdress.jpg" alt="long Dress">
+        <div class="product-info1">
+          <h3>long Dress</h3>
+          <p>Brand Name</p>
+          <p class="price1">$55.00</p>
+          <p class="stock-status1">In Stock</p>
+          <p class="details1">Size: S, M, L | Color: baby Blue</p>
+          <p class="reviews1">(2.1k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card1">
+        <img src="images 3\casualdress.jpg" alt="Casual Dress">
+        <div class="product-info1">
+          <h3>Casual dress</h3>
+          <p>Brand Name</p>
+          <p class="price1">$40.00</p>
+          <p class="stock-status1">Limited Stock</p>
+          <p class="details1">Size: S, M, L | Color: White</p>
+          <p class="reviews1">(1.8k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card1">
+        <img src="images 3\flowrydress.jpg" alt="flory Dress">
+        <div class="product-info1">
+          <h3>flory dress</h3>
+          <p>Brand Name</p>
+          <p class="price1">$50.00</p>
+          <p class="stock-status1">Limited Stock</p>
+          <p class="details1">Size: S, M, L | Color: White</p>
+          <p class="reviews1">(1.8k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card1">
+        <img src="images 3\whiteblouse.jpg" alt="white blouse">
+        <div class="product-info1">
+          <h3>white blouse</h3>
+          <p>Brand Name</p>
+          <p class="price1">$65.00</p>
+          <p class="stock-status1">Limited Stock</p>
+          <p class="details1">Size: S, M, L | Color: White</p>
+          <p class="reviews1">(1.8k) Customer Reviews</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Women Accessories -->
+  <div id="WomenAccessories" class="tabcontent">
+    <div class="product-grid">
+      <div class="product-card2">
+        <img src="images 3\gold.jpg" alt="gold bracelet">
+        <div class="product-info2">
+          <h3>gold bracelet</h3>
+          <p>Brand Name</p>
+          <p class="price2">$85.00</p>
+          <p class="stock-status2">In Stock</p>
+          <p class="details2">Color: gold</p>
+          <p class="reviews2">(2.5k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card2">
+        <img src="images 3\456920639_937812644864721_2445113923159636765_n (1).jpg" alt="pearl Necklace">
+        <div class="product-info2">
+          <h3>pearl Necklace</h3>
+          <p>Brand Name</p>
+          <p class="price2">$120.00</p>
+          <p class="stock-status2">In Stock</p>
+          <p class="details2">Color : gold</p>
+          <p class="reviews2">(3.0k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card2">
+        <img src="images 3\earring.jpg" alt="gold earings">
+        <div class="product-info2">
+          <h3>gold earings</h3>
+          <p>Brand Name</p>
+          <p class="price2">$120.00</p>
+          <p class="stock-status2">In Stock</p>
+          <p class="details2">Color : gold</p>
+          <p class="reviews2">(3.0k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card2">
+        <img src="images 3\455119217_1023687532635737_7061940140311826707_n.jpg" alt="rose chain">
+        <div class="product-info2">
+          <h3>rose chain</h3>
+          <p>Brand Name</p>
+          <p class="price2">$100.00</p>
+          <p class="stock-status2">In Stock</p>
+          <p class="details2">Color : gold</p>
+          <p class="reviews2">(3.0k) Customer Reviews</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Men Accessories -->
+  <div id="MenAccessories" class="tabcontent">
+    <div class="product-grid">
+      <div class="product-card3">
+        <img src="images 3\456905490_1217098443072661_9034139063384376364_n.jpg" alt=" Leather">
+        <div class="product-info3">
+          <h3>Leather belt</h3>
+          <p>Brand Name</p>
+          <p class="price3">$35.00</p>
+          <p class="stock-status3">In Stock</p>
+          <p class="details3">Color: brown</p>
+          <p class="reviews3">(1.7k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card3">
+        <img src="images 3\456378138_1737577107048063_2685531468345423731_n.jpg" alt="sunglasses">
+        <div class="product-info3">
+          <h3>sunglasses</h3>
+          <p>Brand Name</p>
+          <p class="price3">$150.00</p>
+          <p class="stock-status3">In Stock</p>
+          <p class="details3">colour: black</p>
+          <p class="reviews3">(2.4k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card3">
+        <img src="images 3\456300991_509958558280802_7339688857499716630_n.jpg" alt="leather bracelet">
+        <div class="product-info3">
+          <h3>leather bracelet</h3>
+          <p>Brand Name</p>
+          <p class="price3">$150.00</p>
+          <p class="stock-status3">In Stock</p>
+          <p class="details3">colour: black</p>
+          <p class="reviews3">(2.4k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card3">
+        <img src="images 3\bracelet.jpg" alt="twisted gold bracelet">
+        <div class="product-info3">
+          <h3>twisted gold bracelet</h3>
+          <p>Brand Name</p>
+          <p class="price3">$150.00</p>
+          <p class="stock-status3">In Stock</p>
+          <p class="details3">colour: gold</p>
+          <p class="reviews3">(2.4k) Customer Reviews</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discount Deals -->
+  <div id="DiscountDeals" class="tabcontent">
+    <div class="product-grid">
+      <div class="product-card4">
+        <img src="images 3\456205223_2305036199848734_1101180622233106456_n.jpg" alt="Discounted Sneakers">
+        <div class="product-info4">
+          <h3>Discounted Sneakers</h3>
+          <p>Brand Name</p>
+          <p class="price4">
+            <span class="new-price">$25.00</span>
+            <span class="old-price" style="text-decoration: line-through; color: red;">$50.00</span>
+          </p>
+          <p class="stock-status4">In Stock</p>
+          <p class="details4">Size: M, L | Color: Green</p>
+          <p class="reviews4">(1.5k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card4">
+        <img src="images 3\456919410_2252451208434269_9223142451430085426_n.jpg" alt="Discounted Sneakers">
+        <div class="product-info4">
+          <h3>Discounted Sneakers</h3>
+          <p>Brand Name</p>
+          <p class="price4">
+            <span class="new-price">$40.00</span>
+            <span class="old-price" style="text-decoration: line-through; color: red;">$80.00</span>
+          </p>
+          <p class="stock-status4">Limited Stock</p>
+          <p class="details4">Size: 9, 10 | Color: black</p>
+          <p class="reviews4">(2.3k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card4">
+        <img src="images 3\456593420_2177066289332900_3753611431302691847_n.jpg" alt="Discounted bags">
+        <div class="product-info4">
+          <h3>Discounted bags</h3>
+          <p>Brand Name</p>
+          <p class="price4">
+            <span class="new-price">$40.00</span>
+            <span class="old-price" style="text-decoration: line-through; color: red;">$80.00</span>
+          </p>
+          <p class="stock-status4">Limited Stock</p>
+          <p class="details4">Size: 9, 10 | Color: brown</p>
+          <p class="reviews4">(2.3k) Customer Reviews</p>
+        </div>
+      </div>
+      <div class="product-card4">
+        <img src="images 3\456561228_2334682183538590_1977415832497699740_n.jpg" alt="Discounted bags">
+        <div class="product-info4">
+          <h3>Discounted bags</h3>
+          <p>Brand Name</p>
+          <p class="price4">
+            <span class="new-price">$50.00</span>
+            <span class="old-price" style="text-decoration: line-through; color: red;">$90.00</span>
+          </p>
+          <p class="stock-status4">Limited Stock</p>
+          <p class="details4">Size: 9, 10 | Color: off white</p>
+          <p class="reviews4">(2.3k) Customer Reviews</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function openPage(pageName, elmnt) {
+    let tabcontent = document.getElementsByClassName("tabcontent");
+    for (let i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+    document.getElementById(pageName).style.display = "block";
+  }
+  document.getElementById("defaultOpen").click();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document
+      .querySelectorAll(
+        ".product-card, .product-card1, .product-card2, .product-card3, .product-card4"
+      )
+      .forEach((card) => {
+        let priceEl = card.querySelector(
+          ".price, .price1, .price2, .price3, .price4"
+        );
+        let stockEl = card.querySelector(
+          ".stock-status, .stock-status1, .stock-status2, .stock-status3, .stock-status4"
+        );
+
+        if (!card.querySelector(".edit-actions")) {
+          let actions = document.createElement("div");
+          actions.classList.add("edit-actions");
+          actions.innerHTML = `
+            <input type="text" class="edit-price" placeholder="New Price">
+            <select class="edit-stock">
+              <option value="true">In Stock</option>
+              <option value="false">Out of Stock</option>
+            </select>
+            <button class="save-btn">Save</button>
+            <button class="cancel-btn">Cancel</button>
+          `;
+          card.appendChild(actions);
+        }
+
+        let actions = card.querySelector(".edit-actions");
+        let inputPrice = actions.querySelector(".edit-price");
+        let inputStock = actions.querySelector(".edit-stock");
+
+        card.addEventListener("mouseenter", () => {
+          actions.style.display = "block";
+          if (priceEl) inputPrice.value = priceEl.textContent.replace("$", "").trim();
+          if (stockEl)
+            inputStock.value = stockEl.textContent.includes("In Stock")
+              ? "true"
+              : "false";
+        });
+        card.addEventListener("mouseleave", () => {
+          actions.style.display = "none";
+        });
+
+        card.querySelector(".save-btn").addEventListener("click", () => {
+          let newPrice = inputPrice.value;
+          let newStock = inputStock.value === "true";
+          let name = card.querySelector("h3").textContent.trim();
+
+          let products = JSON.parse(localStorage.getItem("products")) || [];
+          let index = products.findIndex(p => p.name === name);
+          if (index !== -1) {
+            products[index].price = newPrice;
+            products[index].available = newStock;
+          } else {
+            products.push({ name, price:newPrice, available:newStock });
+          }
+          localStorage.setItem("products", JSON.stringify(products));
+
+          if (priceEl.querySelector(".new-price")) {
+            let newPriceEl = priceEl.querySelector(".new-price");
+            newPriceEl.textContent = "$" + newPrice;
+          } else {
+            priceEl.textContent = "$" + newPrice;
+          }
+          stockEl.textContent = newStock ? "In Stock" : "Out of Stock";
+          actions.style.display = "none";
+        });
+
+        actions.querySelector(".cancel-btn").addEventListener("click", () => {
+          actions.style.display = "none";
+        });
+      });
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    let savedProducts = JSON.parse(localStorage.getItem("products")) || [];
+
+    let productCards = document.querySelectorAll(
+      ".product-card, .product-card1, .product-card2, .product-card3, .product-card4"
+    );
+
+    productCards.forEach((card) => {
+      let title = card.querySelector("h3")?.textContent.trim();
+      let priceEl = card.querySelector(
+        ".price, .price1, .price2, .price3, .price4"
+      );
+      let stockEl = card.querySelector(
+        ".stock-status, .stock-status1, .stock-status2, .stock-status3, .stock-status4"
+      );
+
+      let found = savedProducts.find((p) => p.name === title);
+      if (found) {
+        if (priceEl) {
+          let newPriceEl = priceEl.querySelector(".new-price");
+          if (newPriceEl) {
+            newPriceEl.textContent = "$" + found.price;
+          } else {
+            priceEl.textContent = "$" + found.price;
+          }
+        }
+        if (stockEl) {
+          stockEl.textContent = found.available ? "In Stock" : "Out of Stock";
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

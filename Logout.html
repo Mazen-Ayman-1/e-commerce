@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Logout</title>
+        <style>
+
+
+            #brand-bar{
+                background-color: black;
+                padding: 15px 20px;
+                position: fixed; 
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 60px;
+            }
+
+
+            #zara {
+                color: white;
+                margin: 0;
+                font-size: 28px;
+                margin-top: 30px;
+            }
+
+            #clothing{
+                position: fixed;
+                top: 20px;      
+                right: 20px;    
+                color: white;   
+                font-size: 20px;
+                font-family:Arial, Helvetica, sans-serif;
+                z-index: 10;    
+                margin: 0;
+                margin-top: 30px;
+            } 
+
+
+            .image-wrapper {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh; /* full viewport height */
+            }
+
+            .image-wrapper img {
+                width: 60%;
+                height: 75%;
+                margin-top: 80px;
+                border-radius: 20px;
+            }
+
+            .top-left-text {
+                position: absolute;
+                top: 300px;
+                right: 330px;
+                color: white;
+                font-size: 30px;
+                font-weight: bold;
+                font-family: 'Times New Roman', Times, serif;
+
+                }
+
+            .bottom-right-button {
+                position: absolute;
+                bottom: 240px;
+                right: 550px;
+                background-color: black;
+                color: white;
+                padding: 8px 12px;
+                border: none;
+                cursor: pointer;
+                border-radius: 5px;
+            }
+
+            .bottom-right-button:hover {
+                background-color: #333;
+            }
+
+
+
+        </style>
+
+
+        <script>
+        
+            function logout() {
+            window.location.href = "login.html"; // redirect to login page
+            }
+
+        </script>
+
+    </head>
+    
+    
+    <body>
+        <header id="brand-bar">
+            <h4 id="zara">ZARA</h4>
+            <h4 id="clothing">Clothing Brand</h4>
+        </header>
+        <div class="image-wrapper">
+            <img src="logout.jpg" alt="Logout Image">
+        </div>
+
+        <p class="top-left-text">We're sad you are Going <br>
+            See you soon
+        </p>
+        <button class="bottom-right-button" onclick="logout()">Logout</button>
+        
+
+    </body>
+</html>

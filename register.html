@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Register</title>
+        <script src="auth.js"></script>
+
+        <style>
+            
+            #register-Header{
+                font-size: 70px;
+                font-family: Arial, Helvetica, sans-serif;
+                margin-top: 180px;
+            }
+
+            #brand-bar{
+                background-color: black;
+                padding: 15px 20px;
+                position: fixed; 
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 60px;
+            }
+
+            #zara {
+                color: white;
+                margin: 0;
+                font-size: 28px;
+                margin-top: 30px;
+            }
+
+            #clothing{
+                position: fixed;
+                top: 20px;      
+                right: 20px;    
+                color: white;   
+                font-size: 20px;
+                font-family:Arial, Helvetica, sans-serif;
+                z-index: 10;    
+                margin: 0;
+                margin-top: 30px;
+            } 
+
+            #leftModel {
+                position: fixed;    
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 20vw;        
+                height: 90vh;       
+                object-fit: cover;   
+                display: block;
+                margin-top: 90px;
+                } 
+
+            #RightModel {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 20vw;       
+                height: 90vh;
+                object-fit: cover;
+                margin-top: 90px;
+            }
+
+
+            #Register-form, #register-Header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            } 
+
+
+            #Register-form {
+                gap: 10px; 
+            }
+
+
+            #Register-form input {
+                padding: 10px;
+                width: 250px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+            }
+
+
+            #Register-form button {
+                padding: 10px;
+                width: 250px;
+                border: none;
+                background-color: black;
+                color: white;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            #Register-form button:hover {
+                background-color: #333;
+            }
+
+
+            #Login-section {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            #Login-section p {
+                margin: 0 0 10px 0;
+            }
+
+            #Login-btn {
+                padding: 10px;
+                width: 250px;
+                border: none;
+                background-color: black;
+                color: white;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            #Login-btn:hover {
+                background-color: #333;
+            }
+
+        </style>
+
+        <script>
+            function loginn() {
+            window.location.href = "login.html"; 
+            }
+
+        </script>
+
+    </head>
+    
+    
+    <body>
+
+        <h1 id="register-Header" Align="Center">Register</h1>
+
+        <header id="brand-bar">
+            <h4 id="zara">ZARA</h4>
+            <h4 id="clothing">Clothing Brand</h4>
+        </header>
+
+        <img id="leftModel" src="model.webp" alt="">
+        <img id="RightModel" src="model2.webp" alt="">
+
+        <form id="Register-form">
+            <input type="text" placeholder="Username" required id="regUser">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required id="regPass">
+            <button type="submit" onclick="register(
+            document.getElementById('regUser').value.trim(),
+            document.getElementById('regPass').value.trim()
+            )">Sign Up</button>
+        </form>
+
+        <div id="Login-section">
+            <p>Already have an account?</p>
+            <button id="Login-btn" onclick="loginn()">Login</button>
+        </div>
+    
+    </body>
+</html>
